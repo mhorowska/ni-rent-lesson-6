@@ -70,5 +70,23 @@ class Manager:
                 total_due_pln=apartment_settlement.total_due_pln / len(tenants_in_apartment)
             )
         for tenant in tenants_in_apartment ] 
-    
-    
+
+    def get_debtors(self, apartment_key, month, year):
+        debtors = []
+        apartment_tenants = [
+            t for t in self.tenants.values() if t.apartment == apartment_key
+        ]
+
+        for tenant in apartment_tenants:
+            total_paid = sum(
+                tr.amount_pln
+                for tr in self.transfers
+                if tr.tenant == tenant.name
+                and tr.date.year == year
+                and tr.date.month == month
+            )
+
+            if total_paid < tenant.rent_pln:
+                debtors.append(tenant)
+
+        return debtors

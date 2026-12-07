@@ -1,3 +1,4 @@
+import sys
 from src.manager import Manager
 from src.models import Parameters
 
@@ -63,11 +64,19 @@ def display_tenants(manager):
                 print(f"      • {format_currency(transfer.amount_pln):>15}  Date: {transfer.date}  Period: {month_year}")
 
 
-if __name__ == '__main__':
+import sys
+# ... (zostaw istniejące importy, np. Manager, Parameters)
+
+if __name__ == "__main__":
+    if len(sys.argv) < 4:
+        print("Użycie: python main.py <klucz_mieszkania> <rok> <miesiac>")
+        sys.exit(1)
+
+    apartment_key = sys.argv[1]
+    year = int(sys.argv[2])
+    month = int(sys.argv[3])
+
     parameters = Parameters()
     manager = Manager(parameters)
-
-    display_apartments(manager)
-    display_tenants(manager)
-    
-    print(f"\n{'=' * 70}\n")
+    settlement = manager.get_settlement(apartment_key, year, month)
+    print(settlement)
